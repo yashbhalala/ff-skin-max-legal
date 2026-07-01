@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terms &amp; Conditions — FF Skin Max Tool</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap');
+
+  :root {
+    --ff-orange: #E8580A;
+    --ff-dark:   #0D0D0D;
+    --ff-card:   #141414;
+    --ff-border: #2A2A2A;
+    --ff-muted:  #888;
+    --ff-text:   #D4D4D4;
+    --ff-white:  #F5F5F5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--ff-dark);
+    color: var(--ff-text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--ff-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 60px;
+  }
+
+  .nav-brand {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ff-white);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-brand span { color: var(--ff-orange); }
+
+  .nav-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ff-muted);
+    text-decoration: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--ff-border);
+    transition: all 0.2s;
+  }
+
+  .nav-link:hover { color: var(--ff-white); border-color: var(--ff-orange); }
+
+  .hero {
+    text-align: center;
+    padding: 56px 24px 40px;
+    border-bottom: 1px solid var(--ff-border);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ff-orange);
+    background: rgba(232,88,10,0.12);
+    border: 1px solid rgba(232,88,10,0.25);
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    color: var(--ff-white);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 span { color: var(--ff-orange); }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--ff-muted);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .section {
+    background: var(--ff-card);
+    border: 1px solid var(--ff-border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--ff-orange);
+    margin-bottom: 10px;
+  }
+
+  .section h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ff-white);
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ff-border);
+  }
+
+  .section p {
+    color: var(--ff-text);
+    margin-bottom: 12px;
+    font-size: 14.5px;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  .section ul {
+    list-style: none;
+    margin: 8px 0 12px;
+    padding: 0;
+  }
+
+  .section ul li {
+    font-size: 14.5px;
+    color: var(--ff-text);
+    padding: 5px 0 5px 20px;
+    position: relative;
+  }
+
+  .section ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ff-orange);
+    opacity: 0.7;
+  }
+
+  .highlight-box {
+    background: rgba(232,88,10,0.07);
+    border: 1px solid rgba(232,88,10,0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+    color: #c9c9c9;
+  }
+
+  a { color: var(--ff-orange); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .updated {
+    font-size: 12px;
+    color: var(--ff-muted);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .updated::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ff-orange);
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(232,88,10,0.06);
+    border: 1px solid rgba(232,88,10,0.2);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-top: 8px;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(232,88,10,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg { width: 18px; height: 18px; fill: var(--ff-orange); }
+  .contact-label { font-size: 11px; color: var(--ff-muted); margin-bottom: 2px; }
+  .contact-value { font-size: 14px; color: var(--ff-white); font-weight: 500; }
+
+  footer {
+    text-align: center;
+    padding: 28px 24px;
+    border-top: 1px solid var(--ff-border);
+    font-size: 13px;
+    color: var(--ff-muted);
+  }
+
+  footer span { color: var(--ff-orange); }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 16px; }
+    .section { padding: 20px 18px; }
+    .container { padding: 28px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">FF <span>SKIN MAX</span> TOOL</div>
+  <a class="nav-link" href="privacy-policy.html">← Privacy Policy</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Legal</div>
+  <h1>Terms &amp; <span>Conditions</span></h1>
+  <p class="hero-sub">Please read these terms carefully before using FF Skin Max Tool by Inoviq Technologies.</p>
+</div>
+
+<div class="container">
+
+  <div class="updated">Last updated: July 1, 2025</div>
+
+  <div class="section">
+    <div class="section-label">Agreement</div>
+    <h2>Terms &amp; Conditions</h2>
+    <p>These Terms and Conditions govern your use of the FF Skin Max Tool mobile application ("App"), developed and maintained by Inoviq Technologies ("we", "us", or "our").</p>
+    <p>By downloading or using the App, you agree to be bound by these Terms. If you do not agree to these Terms, do not use the App.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">License</div>
+    <h2>Use of the App</h2>
+    <p>Inoviq Technologies grants you a limited, non-exclusive, non-transferable, revocable license to use FF Skin Max Tool for personal, non-commercial purposes.</p>
+    <p>You agree not to:</p>
+    <ul>
+      <li>Copy, modify, or distribute the App or its content</li>
+      <li>Reverse engineer, decompile, or disassemble the App</li>
+      <li>Use the App for any unlawful or unauthorized purpose</li>
+      <li>Attempt to gain unauthorized access to any part of the App</li>
+      <li>Use the App in any way that could damage, disable, or impair it</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Disclaimer</div>
+    <h2>No Affiliation with Garena</h2>
+    <div class="highlight-box">
+      FF Skin Max Tool is an independent, fan-made application and is NOT affiliated with, endorsed by, or officially connected to Garena International or the Free Fire game in any way.
+    </div>
+    <p>All Free Fire trademarks, game assets, character names, skin names, and related content are the property of Garena International. FF Skin Max Tool is a third-party tool intended for informational and entertainment purposes only.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Content</div>
+    <h2>App Content</h2>
+    <p>FF Skin Max Tool provides information, previews, and guides related to Free Fire skins and in-game items for informational purposes. The App does not:</p>
+    <ul>
+      <li>Modify the Free Fire game files or servers</li>
+      <li>Provide hacks, cheats, or unauthorized modifications</li>
+      <li>Guarantee the availability or accuracy of any in-game items</li>
+      <li>Provide direct access to any Garena services</li>
+    </ul>
+    <p>We reserve the right to update, modify, or remove content within the App at any time without notice.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Advertising</div>
+    <h2>In-App Advertisements</h2>
+    <p>The App displays advertisements provided by Google AdMob and may include interstitial ads and rewarded ads. These ads help us keep the App free for all users.</p>
+    <p>By using the App, you agree to the display of such advertisements. We are not responsible for the content of third-party advertisements displayed within the App.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Liability</div>
+    <h2>Limitation of Liability</h2>
+    <p>To the maximum extent permitted by applicable law, Inoviq Technologies shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of, or inability to use, the App.</p>
+    <p>The App is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, either express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Age Restriction</div>
+    <h2>Eligibility</h2>
+    <p>You must be at least 13 years of age to use FF Skin Max Tool. By using the App, you represent and warrant that you meet this age requirement.</p>
+    <p>If you are under 18, you represent that you have your parent's or legal guardian's permission to use the App and that they have read and agreed to these Terms on your behalf.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Governing Law</div>
+    <h2>Jurisdiction</h2>
+    <p>These Terms and Conditions shall be governed by and construed in accordance with the laws of India. Any disputes arising under these Terms shall be subject to the exclusive jurisdiction of the courts located in India.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Updates</div>
+    <h2>Changes to Terms</h2>
+    <p>We reserve the right to modify these Terms at any time. Changes will be effective immediately upon posting to this page. Your continued use of the App after any changes constitutes your acceptance of the updated Terms.</p>
+    <p>We encourage you to review these Terms periodically to stay informed of any updates.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Contact</div>
+    <h2>Contact Us</h2>
+    <p>For any questions regarding these Terms and Conditions, please reach out to us:</p>
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.236l-8 4.882-8-4.882V6h16v2.236z"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value"><a href="mailto:careers@inoviqtechnologies.com">careers@inoviqtechnologies.com</a></div>
+      </div>
+    </div>
+    <div style="margin-top: 14px;">
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Company</div>
+          <div class="contact-value">Inoviq Technologies</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2025 <span>Inoviq Technologies</span>. All rights reserved. &nbsp;·&nbsp; FF Skin Max Tool
+</footer>
+
+</body>
+</html>
